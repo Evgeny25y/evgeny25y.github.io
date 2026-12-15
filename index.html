@@ -11,6 +11,7 @@
 <meta property="og:image" content="assets/case-evgeny25y-github-io-artem-k-desktop.webp">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/fonts/manrope.css">
 <style>
 /* Витрина веб-мастера. Палитра задаётся тремя переменными в :root – их меняет сборка (vitrina.mjs). */
 :root{
@@ -257,11 +258,11 @@ h1 em{background:linear-gradient(var(--accent),var(--accent)) left 96%/0 .09em n
 .fan::before{background:radial-gradient(closest-side,#DCEEFC,transparent 72%)}
 @keyframes vpWave{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 
-/* светлая тема «Тёплые сливки»: кремовый фон, терракотовый акцент, зелёные вставки; шрифты IBM Plex Sans + Inter */
+/* светлая тема «Тёплые сливки»: кремовый фон, терракотовый акцент, зелёные вставки */
 :root{
   --paper:#FBF6EE;--ink:#2B2A33;--ink-2:#5E5A63;--ink-3:#85796B;--line:#EADFCF;
   --soft:#F3EADB;--accent:#CF5A22;
-  --display:"IBM Plex Sans","Inter",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;
+  --display:"Manrope",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif;
   --wave:linear-gradient(115deg,#F3EADB 0%,#F8F0E3 50%,#F3EADB 100%);
 }
 h1,h2,h3{font-weight:600;letter-spacing:-.01em}
@@ -278,6 +279,14 @@ h1{letter-spacing:-.02em}
 .vp-card:hover .browser{box-shadow:0 30px 46px -28px rgba(80,55,30,.4),0 0 0 1px var(--line)}
 .vp-chip[aria-pressed="true"],.btn-main,.badge.real,.steps li::before,.bubble,.vp-up{color:#fff}
 .chat{background:#fff;color:#2B2A33}
+
+/* Фирменные цвета действующих мессенджеров, в обоих блоках связи. */
+.cta .btn{min-height:54px}
+.cta .btn[data-messenger="telegram"]{background:#229ED9;color:#fff;box-shadow:0 12px 26px -14px #229ED9}
+.cta .btn[data-messenger="whatsapp"]{background:#25D366;color:#103B24;box-shadow:0 12px 26px -14px #25D366}
+.cta .btn[data-messenger]:hover{filter:brightness(.93);transform:translateY(-2px)}
+.final .cta .btn[data-messenger="telegram"]{background:#229ED9;color:#fff}
+.final .cta .btn[data-messenger="whatsapp"]{background:#25D366;color:#103B24}
 
 @media (prefers-reduced-motion:reduce){
   .hello img,.brand i,.browser,.devices .phone,.price li,.steps li,.vp-chip{transition:none}
@@ -347,7 +356,7 @@ h1{letter-spacing:-.02em}
     <div>
       <div class="eyebrow" style="color:rgba(255,255,255,.6)">Написать</div>
       <h2 id="finalTitle">Покажу демо вашего сайта</h2>
-      <p>Нажмите на мессенджер – сообщение уже набрано, останется отправить. Отвечаю в течение дня.</p>
+       <p>В Telegram бот покажет работы и примет заявку. В WhatsApp откроется готовое сообщение. Отвечаю в течение дня.</p>
       <div class="cta" data-cta></div>
     </div>
     <div class="chat" aria-hidden="true">
@@ -403,12 +412,13 @@ h1{letter-spacing:-.02em}
     max: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5A9.5 9.5 0 0 0 2.5 12c0 1.9.6 3.7 1.5 5.2L3 21l3.9-1a9.5 9.5 0 1 0 5.1-17.5zm-4 6.2h2l2 3.4 2-3.4h2v6.6h-1.8v-3.9l-1.8 3h-.8l-1.8-3v3.9H8z"/></svg>'
   };
   const links = [];
-  if (M.telegram) links.push({ k: 'telegram', label: 'Telegram', href: `https://t.me/${String(M.telegram).replace(/^@|https?:\/\/t\.me\//g, '')}?text=${enc}` });
+  if (M.bot || M.telegram) {
+    const telegram = M.bot || M.telegram;
+    links.push({ k: 'telegram', label: 'Telegram', href: M.bot ? (M.bot.startsWith('http') ? M.bot : `https://t.me/${M.bot.replace(/^@/, '')}`) : `https://t.me/${String(telegram).replace(/^@|https?:\/\/t\.me\//g, '')}?text=${enc}` });
+  }
   if (M.whatsapp) links.push({ k: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/${String(M.whatsapp).replace(/\D/g, '')}?text=${enc}` });
   if (M.max) links.push({ k: 'max', label: 'MAX', href: M.max, copy: true });
-  // бот-продавец: работы, цены и бриф круглые сутки (скилл «Бот-продавец»)
-  if (M.bot) links.push({ k: 'telegram', label: 'Бот: работы и заявка', href: M.bot.startsWith('http') ? M.bot : `https://t.me/${M.bot.replace(/^@/, '')}` });
-  const ctaHtml = links.map((l, i) => `<a class="btn ${i === 0 ? 'btn-main' : 'btn-ghost'}" href="${esc(l.href)}" target="_blank" rel="noopener" ${l.copy ? 'data-copy' : ''}>${ico[l.k]}${l.label}</a>`).join('') || '<span>Добавьте мессенджер: «добавь в витрину Telegram …»</span>';
+  const ctaHtml = links.map((l, i) => `<a class="btn ${i === 0 ? 'btn-main' : 'btn-ghost'}" data-messenger="${l.k}" href="${esc(l.href)}" target="_blank" rel="noopener" ${l.copy ? 'data-copy' : ''}>${ico[l.k]}${l.label}</a>`).join('') || '<span>Добавьте мессенджер: «добавь в витрину Telegram …»</span>';
   document.querySelectorAll('[data-cta]').forEach((el) => { el.innerHTML = ctaHtml; });
   const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 3200); };
   document.addEventListener('click', (e) => {
