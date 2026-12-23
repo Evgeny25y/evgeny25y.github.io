@@ -316,6 +316,18 @@ h1{letter-spacing:-.02em}
 .consent{margin:16px 0 0;max-width:46ch;font-size:13px;line-height:1.5;color:rgba(255,255,255,.72)}
 .consent a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .consent a:hover{text-decoration-thickness:2px}
+
+/* Сопровождение соцсетей */
+#smm{scroll-margin-top:88px}
+.smm-intro{max-width:760px;color:var(--ink-2);margin:0 0 30px}
+.smm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.smm-card{min-width:0;background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;align-items:flex-start}
+.smm-card h3{font-size:19px;line-height:1.35}
+.smm-card p{color:var(--ink-2);margin:12px 0 24px;font-size:16px}
+.smm-card strong{margin-top:auto;color:var(--accent);font:600 clamp(20px,2.1vw,25px)/1.4 var(--body)}
+.smm-card:last-child{grid-column:1/-1}
+.smm-note{font-size:15px;color:var(--ink-2);max-width:850px;margin:26px 0 22px}
+@media(max-width:600px){.smm-grid{grid-template-columns:1fr}.smm-card{padding:24px}.smm-card h3{font-size:18px}}
 </style>
 </head>
 <body>
@@ -345,6 +357,20 @@ h1{letter-spacing:-.02em}
   <section class="block" id="services">
     <div class="block-head reveal"><div><div class="eyebrow">Услуги и цены</div><h2>Что могу сделать для вас</h2></div><p>Демо - бесплатно. Дальше выбираете пакет под свою задачу.</p></div>
     <ul class="price reveal" id="price"></ul>
+  </section>
+
+  <section class="block" id="smm" aria-labelledby="smm-title">
+    <div class="block-head"><div><div class="eyebrow">Оформление и ведение соцсетей</div><h2 id="smm-title">Соцсети для Вашего бизнеса</h2></div></div>
+    <p class="smm-intro">Помимо создания сайтов, я помогаю с оформлением и контентом для соцсетей малого бизнеса. Можно начать с отдельной задачи или обсудить регулярное сопровождение.</p>
+    <ul class="smm-grid">
+      <li class="smm-card"><h3>Оформление ВКонтакте</h3><p>Описание, визуальное оформление и навигация сообщества.</p><strong>10 000 ₽</strong></li>
+      <li class="smm-card"><h3>Оформление ВКонтакте + MAX</h3><p>Оформление двух площадок с адаптацией к их возможностям.</p><strong>15 000 ₽</strong></li>
+      <li class="smm-card"><h3>Контент на месяц</h3><p>План, тексты и визуалы в согласованном количестве.</p><strong>15 000–20 000 ₽</strong></li>
+      <li class="smm-card"><h3>Ведение ВКонтакте</h3><p>Регулярная подготовка контента, согласование, размещение и отчёт.</p><strong>25 000 ₽/мес.</strong></li>
+      <li class="smm-card"><h3>Ведение ВКонтакте + MAX</h3><p>Сопровождение двух площадок с адаптацией материалов.</p><strong>Около 35 000 ₽/мес.</strong></li>
+    </ul>
+    <p class="smm-note">Это ориентиры стоимости. Точное количество публикаций, форматы, исходные материалы, сроки, число правок и состав сопровождения согласуем перед началом работы. Рекламный бюджет и платные сервисы при необходимости рассчитываются отдельно.</p>
+    <a class="btn btn-main" href="https://t.me/Vibesites_Prodavan_Bot" target="_blank" rel="noopener">Обсудить соцсети <span aria-hidden="true">↗</span></a>
   </section>
 
   <section class="block" id="how">
